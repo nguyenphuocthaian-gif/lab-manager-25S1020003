@@ -1,4 +1,4 @@
-MUC_PHAT = 0
+MUC_PHAT = 4000
 
 thiet_bi = [
     {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
@@ -8,15 +8,35 @@ thiet_bi = [
 
 
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is not None:
+                return False
+            tb["nguoi_muon"] = ma_sv
+            tb["so_ngay"] = so_ngay
+            return True
+    return False
 
 
 def xem_dang_muon():
-    pass
+    so_luong = 0
+    for tb in thiet_bi:
+        if tb["nguoi_muon"] is not None:
+            print(
+                f"Mã: {tb['ma']} | Tên: {tb['ten']} | "
+                f"Người mượn: {tb['nguoi_muon']} | Số ngày mượn: {tb['so_ngay']}"
+            )
+            so_luong += 1
+    return so_luong
 
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return -1
+            return 0
+    return -1
 
 
 if __name__ == "__main__":
